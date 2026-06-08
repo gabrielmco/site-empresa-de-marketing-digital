@@ -28,6 +28,26 @@
     font-family: "font", system-ui, -apple-system;
 }
 
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
 html,
 body {
     height: 100%;
@@ -37,9 +57,10 @@ body {
 #page1 {
     min-height: 100vh;
     width: 100%;
-    background-color: #efeae3;
+    background-color: #ffffff;
     position: relative;
     padding: 0vw 2vw;
+    overflow: hidden;
 }
 
 nav {
@@ -49,6 +70,26 @@ nav {
     justify-content: space-between;
     position: relative;
     z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    transition: all ease 0.2s;
+}
+
+.logo-text {
+    font-size: 2.2vw;
+    font-family: 'font';
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.logo-text span {
+    color: #ff5c0b;
+    margin-left: 1px;
 }
 
 nav h3{
@@ -107,6 +148,8 @@ nav h3{
     justify-content: space-between;
     padding-bottom: 3vw;
     border-bottom: 1px solid lightgrey;
+    position: relative;
+    z-index: 10;
 }
 
 #left {
@@ -116,12 +159,17 @@ nav h3{
 }
 
 #right {
-    font-size: 7.5vw;
-    line-height: 9vw;
     text-align: right;
 }
 
-#page1 video {
+#right h1 {
+    font-size: 8vw;
+    line-height: 8vw;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+#page1 img, #page1 video {
     margin-top: 3vw;
     width: 100%;
     border-radius: 2vw;
@@ -129,60 +177,93 @@ nav h3{
 }
 
 #heroshape {
-    width: 46vw;
-    height: 36vw;
+    width: 100%;
+    height: 100%;
     position: absolute;
-    right: 0;
-    top: 80vh;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('media/nexa_hero.png');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#hero-bg::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.6) 100%),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4));
+    z-index: 2;
 }
 
 #hero-1 {
     background-color: orangered;
-    width: 100%;
-    height: 100%;
-    border-top-left-radius: 50%;
-    border-bottom-left-radius: 50%;
-    filter: blur(20px);
+    width: 35vw;
+    height: 35vw;
+    border-radius: 50%;
+    filter: blur(25px);
     position: absolute;
+    right: -12vw;
+    bottom: -18vw;
 }
 
 #hero-2 {
     background: linear-gradient(orangered, rgb(255, 123, 0));
-    width: 30vw;
-    height: 30vw;
+    width: 25vw;
+    height: 25vw;
     border-radius: 50%;
-    filter: blur(10px);
+    filter: blur(25px);
     position: absolute;
-    animation: shape2 5s linear infinite alternate;
+    right: 2vw;
+    bottom: -15vw;
+    animation: shape2 7s linear infinite alternate;
 }
 
 #hero-3 {
     background: linear-gradient(orangered, rgb(255, 123, 0));
-    width: 30vw;
-    height: 30vw;
+    width: 28vw;
+    height: 28vw;
     border-radius: 50%;
-    filter: blur(10px);
+    filter: blur(25px);
     position: absolute;
-    animation: shape 3s linear infinite alternate;
+    right: -5vw;
+    bottom: -8vw;
+    animation: shape 5s linear infinite alternate;
 }
 
 @keyframes shape {
     from {
-        transform: translate(55%, -3%);
+        transform: translate(3%, -1%) rotate(0deg);
     }
 
     to {
-        transform: translate(0%, 10%);
+        transform: translate(-3%, 3%) rotate(5deg);
     }
 }
 
 @keyframes shape2 {
     from {
-        transform: translate(5%, -5%);
+        transform: translate(-1%, -1%) rotate(0deg);
     }
 
     to {
-        transform: translate(-20%, 30%);
+        transform: translate(2%, 2%) rotate(-5deg);
     }
 }
 
@@ -243,8 +324,7 @@ nav h3{
 }
 
 #p2-bottom h1 {
-    display: flex;
-    align-items: flex-start;
+    display: block;
     height: 100%;
     width: 65%;
     font-size: 5vw;
@@ -259,6 +339,8 @@ nav h3{
     display: flex;
     flex-flow: column;
     justify-content: flex-end;
+    position: relative;
+    z-index: 5;
 }
 
 #bpart img {
@@ -455,37 +537,48 @@ nav h3{
 }
 
 .cntpart2 {
-    background-image: url('https://raw.githubusercontent.com/jxlee007/PROJECT-5-Sundown/main/media/p1.webp');
+    background-image: url('media/creation_step.png');
     width: 55%;
     background-size: cover;
     background-position: center;
 }
 
 #page5 {
-    height: 85vh;
+    height: auto;
+    min-height: 55vh;
     width: 100%;
     background-color: #EFEAE3;
-    padding: 10vw 2vw;
+    padding: 8vw 2vw 6vw 2vw;
     position: relative;
-
 }
 
 .swiper {
     width: 100%;
-    height: 100%;
+    height: auto;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
 }
-.swiper::selection {
-    color: transparent;
+
+.swiper:active {
+    cursor: grabbing;
 }
 
 .swiper-slide {
     width: 25%;
     border-left: 1px solid #aeadad;
     padding: 0 2vw;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 .swiper-slide img {
     margin-bottom: 2vw;
+    align-self: flex-start;
 }
 
 .swiper-slide p {
@@ -523,6 +616,7 @@ footer {
 #foottop span {
     display: flex;
     flex-direction: column;
+    gap: 1vw;
 }
 
 #foottop span:nth-child(2) {
@@ -536,11 +630,15 @@ footer {
 }
 
 #foottop span a {
-    padding-left: 5vw;
     font-size: 2.5vw;
     color: #efeae3;
     z-index: 15;
     text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#foottop span a:hover {
+    color: #ff5c0b;
 }
 
 #foottop span p {
@@ -593,15 +691,22 @@ footer h1 {
     justify-content: space-between;
 }
 
-#footlow span{
+#footlow span {
     display: flex;
     justify-content: space-evenly;
-   gap: 20vw;
+    gap: 4vw;
+    align-items: center;
 }
 
 #footlow h3 {
     font-weight: 200;
     font-size: 1.3vw;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+#footlow h3:hover {
+    color: #ff5c0b;
 }
 
 #main {
@@ -675,9 +780,13 @@ footer h1 {
         background-color: #EFEAE3;
     }
 
-    nav img {
+    .logo-container {
         transition: all ease 0.2s;
-        height: 9vh;
+    }
+
+    .logo-text {
+        font-size: 7vw !important;
+        letter-spacing: -1px;
     }
 
     #npart {
@@ -724,12 +833,13 @@ footer h1 {
 
     #center h1 {
         margin-top: 5vw;
-        font-size: 20vw;
+        font-size: 15vw;
         text-align: right;
-        line-height: 17vw;
+        line-height: 14vw;
+        letter-spacing: -1px;
     }
 
-    #page1 video {
+    #page1 img, #page1 video {
         position: relative;
         border-radius: 15px;
         margin-top: 4vw;
@@ -781,31 +891,36 @@ footer h1 {
     }
 
     #p2-bottom {
-        height: 100vh;
+        min-height: 100vh;
+        height: auto;
         width: 100%;
-        /* background-color: aliceblue; */
-        padding: 10vw 4vw;
+        padding: 15vw 6vw;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         position: relative;
         flex-direction: column;
         z-index: 9;
+        gap: 8vw;
     }
 
     #p2-bottom h1 {
         font-size: 10vw;
         width: 100%;
         line-height: 9.5vw;
+        position: relative;
+        z-index: 5;
     }
 
     #bpart {
-        width: 90%;
-        /* background-color: aqua; */
+        width: 100%;
+        position: relative;
+        z-index: 5;
     }
 
     #bpart img {
         width: 100%;
+        max-width: 400px;
         border-radius: 10px;
     }
 
@@ -817,16 +932,17 @@ footer h1 {
     }
 
     #page2 #gooeyshape {
-        height: 50vh;
-        width: 50vh;
+        height: 70vw;
+        width: 70vw;
         position: absolute;
         border-radius: 50%;
         background: linear-gradient(to top right, #ff2d03, #ff5c0b);
-        /* background: linear-gradient(to top right,red,blue); */
-        top: 35%;
-        left: 10%;
-        filter: blur(20px);
+        top: 25%;
+        left: 15%;
+        filter: blur(35px);
         animation: gooey 6s infinite alternate ease-in-out;
+        z-index: 1;
+        opacity: 0.85;
     }
 
 
@@ -947,7 +1063,7 @@ footer h1 {
     }
     
     .cntpart2 {
-        background-image: url(https://raw.githubusercontent.com/jxlee007/PROJECT-5-Sundown/main/media/p1.webp);
+        background-image: url(media/creation_step.png);
         height: 60%;
         width: 100%;
         background-size: cover;
@@ -955,10 +1071,11 @@ footer h1 {
     }
     
     #page5 {
-        height: 60vh;
+        height: auto;
+        min-height: 40vh;
         width: 100%;
         background-color: #EFEAE3;
-        padding: 10vw 2vw;
+        padding: 15vw 2vw 10vw 2vw;
         position: relative;
     }
     
@@ -968,19 +1085,21 @@ footer h1 {
     }
     
     .swiper-slide {
-        width: 30%;
+        width: 75% !important;
         border-left: 1px solid #aeadad;
-        padding: 0 4vw;
+        padding: 0 6vw;
     }
     
     .swiper-slide img {
-        margin-bottom: 2vw;
+        margin-bottom: 4vw;
+        height: 8vw;
     }
     
     .swiper-slide p {
-        width: 180%;
+        width: 100%;
         font-weight: 300;
-        font-size: 4.5vw;
+        font-size: 4vw;
+        line-height: 5.5vw;
     }
 
     #page6{
@@ -1016,6 +1135,7 @@ footer h1 {
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
+        gap: 3vw;
     }
     
     #foottop span:nth-child(2) {
@@ -1029,10 +1149,15 @@ footer h1 {
     }
     
     #foottop span a {
-        padding-left: 5vw;
+        padding-left: 0;
         font-size: 10vw;
         color: #efeae3;
         text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    #foottop span a:hover {
+        color: #ff5c0b;
     }
     
     #foottop span p {
@@ -1078,23 +1203,27 @@ footer h1 {
     
     #footlow {
         border-top: 1px solid lightgray;
-        padding-top: 2vw;
+        padding-top: 4vw;
         width: 100%;
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
+        gap: 4vw;
     }
     
     #footlow h3 {
         font-weight: 200;
-        font-size: 5vw;
+        font-size: 4.5vw;
     }
 
-    #footlow span{
-        display: block;
+    #footlow span {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        gap: 2vw;
     }
 
-    #footlow span h3{
-        padding: 2vw;
+    #footlow span h3 {
+        padding: 0;
     }
 
 
@@ -1107,7 +1236,6 @@ footer h1 {
     position: fixed;
     z-index: 999;
     top: 0;
-    transition: all ease 0.7s;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1148,4 +1276,35 @@ footer h1 {
     #loader h1{
         font-size: 10vw;
     }
+}
+
+/* Efeitos de Scroll Reveal e Linear Ticker */
+.reveal-line {
+    display: block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-top: 1.5vw;
+    margin-top: -1.5vw;
+}
+
+.reveal-line span {
+    display: block;
+}
+
+.word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    margin-right: 0.25em;
+    padding-top: 0.5vw;
+    margin-top: -0.5vw;
+}
+
+.word {
+    display: inline-block;
+    transform: translateY(100%);
+}
+
+.swiper-wrapper {
+    transition-timing-function: linear !important;
 }
