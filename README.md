@@ -1,5 +1,8 @@
 # NEXA Brand Studio — Website de Portfólio
 
+![Hero Screenshot](hero-screenshot.png)
+
+
 Este projeto é um site de portfólio interativo de altíssimo padrão visual construído para a **Nexa Brand Studio**, um estúdio de design criativo focado em posicionamento de marcas, identidades visuais de impacto e experiências digitais integradas. O projeto traz uma estética brutalista moderna repleta de micro-animações dinâmicas e transições fluidas.
 
 Inspirado nos conceitos de interface premiados do *Awwwards*, este website combina design arrojado e performance excepcional.
